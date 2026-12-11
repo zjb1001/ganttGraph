@@ -32,7 +32,6 @@ function App() {
       try {
         await initializeSampleData()
         await loadProjects()
-        await loadBuckets()
         await loadUsers()
         await loadLabels()
         setIsInitialized(true)
@@ -42,15 +41,21 @@ function App() {
       }
     }
     initData()
-  }, [loadProjects, loadBuckets, loadUsers, loadLabels])
+  }, [loadProjects, loadUsers, loadLabels])
 
-  // 当项目切换时加载任务
+  // 当项目切换时加载任务和分组（buckets 必须先于 tasks 加载完成，
+  // 否则迁移逻辑会在 milestoneBucketIds 为空时误判所有里程碑为孤儿）
   useEffect(() => {
-    if (currentProjectId) {
-      loadTasks(currentProjectId)
-      loadMarkers(currentProjectId)
+    if (!currentProjectId) return
+    const loadData = async () => {
+      await loadBuckets(currentProjectId)
+      await Promise.all([
+        loadTasks(currentProjectId),
+        loadMarkers(currentProjectId),
+      ])
     }
-  }, [currentProjectId, loadTasks, loadMarkers])
+    loadData()
+  }, [currentProjectId, loadTasks, loadMarkers, loadBuckets])
 
   // 加载中显示
   if (!isInitialized) {
