@@ -5,7 +5,6 @@
 
 import { describe, it, expect } from 'vitest';
 import { predictiveEngine } from '../PredictiveAnalysisEngine';
-import { autonomousEngine } from '../AutonomousExecutionEngine';
 import { getProjectTemplate, detectIndustryType } from '../ProjectTemplates';
 import { GanttContext } from '@/types';
 

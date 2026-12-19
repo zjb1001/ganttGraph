@@ -29,7 +29,7 @@ export class GanttRenderer {
     } = options;
     
     // 计算时间范围
-    const { startDate, endDate, timeSlots } = this.calculateTimeRange(tasks, unit);
+    const { startDate, timeSlots } = this.calculateTimeRange(tasks, unit);
     
     // 生成标题
     const lines: string[] = [];
@@ -320,7 +320,7 @@ export class GanttRenderer {
     timeSlots: Date[], 
     startDate: Date,
     unit: 'day' | 'week' | 'month',
-    showProgress: boolean
+    _showProgress: boolean
   ): string {
     const cells: string[] = [];
     

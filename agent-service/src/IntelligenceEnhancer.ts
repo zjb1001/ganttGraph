@@ -89,7 +89,7 @@ export class RiskEngine {
   /**
    * 全面风险评估
    */
-  assessRisks(tasks: Task[], context?: GanttContext): RiskAssessment {
+  assessRisks(tasks: Task[], _context?: GanttContext): RiskAssessment {
     const delayRisks = this.assessDelayRisks(tasks);
     const resourceRisks = this.assessResourceRisks(tasks);
     const qualityRisks = this.assessQualityRisks(tasks);
@@ -254,7 +254,7 @@ export class RiskEngine {
     tasks.forEach(task => {
       if (!task.startDate || !task.dueDateTime) return;
       
-      let current = new Date(task.startDate);
+      const current = new Date(task.startDate);
       const end = new Date(task.dueDateTime);
       
       while (current <= end) {
@@ -291,7 +291,7 @@ export class RiskEngine {
   private generateMitigationActions(
     delayRisks: DelayRisk[],
     resourceRisks: ResourceRisk[],
-    qualityRisks: QualityRisk[]
+    _qualityRisks: QualityRisk[]
   ): MitigationAction[] {
     const actions: MitigationAction[] = [];
     
@@ -368,7 +368,7 @@ export class ResourceOptimizer {
     };
   }
   
-  private buildTimeline(tasks: Task[]): ResourceAllocation[] {
+  private buildTimeline(_tasks: Task[]): ResourceAllocation[] {
     // 简化实现
     return [];
   }
@@ -415,7 +415,7 @@ export class SuggestionEngine {
   /**
    * 生成优化建议
    */
-  generateSuggestions(tasks: Task[], context?: GanttContext): OptimizationSuggestion[] {
+  generateSuggestions(tasks: Task[], _context?: GanttContext): OptimizationSuggestion[] {
     const suggestions: OptimizationSuggestion[] = [];
     
     // 1. 进度优化建议
@@ -480,7 +480,6 @@ export class SuggestionEngine {
     
     // 检查冗余依赖
     const analyzer = new DependencyAnalyzer();
-    const graph = analyzer.buildDependencyGraph(tasks);
     
     // 检查长依赖链
     let maxChainLength = 0;

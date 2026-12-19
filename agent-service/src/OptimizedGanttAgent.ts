@@ -23,8 +23,7 @@ import {
   ErrorCode,
   LogLevel,
   LogEntry,
-  PerformanceMetrics,
-  ConversationTurn
+  PerformanceMetrics
 } from './types';
 
 import { TaskPlanner } from './TaskPlanner';
@@ -503,7 +502,7 @@ export class OptimizedGanttAgent {
     const params: ToolParams = {};
     
     switch (intent) {
-      case 'create_task':
+      case 'create_task': {
         // 提取标题
         const titlePatterns = [
           /(?:叫|名为|是)\s*["']?([^"'，,\s]{2,20})["']?/,
@@ -532,10 +531,11 @@ export class OptimizedGanttAgent {
         // 提取工期
         const durationMatch = message.match(/(\d+)[天|日]/);
         params.duration = durationMatch ? parseInt(durationMatch[1]) : 1;
-        
+
         break;
-        
-      case 'update_task':
+      }
+
+      case 'update_task': {
         const idMatch = message.match(/任务["']?(\w+)["']?/) || message.match(/第?\s*(\d+)\s*个/);
         params.taskId = idMatch?.[1] || '0';
         
@@ -543,16 +543,18 @@ export class OptimizedGanttAgent {
           '进行中': 'InProgress', '已完成': 'Completed', '未开始': 'NotStarted'
         };
         const statusMatch = message.match(/状态\s*为?\s*(\S+)/);
-        params.status = statusMatch 
-          ? (statusMap[statusMatch[1]] || statusMatch[1]) 
+        params.status = statusMatch
+          ? (statusMap[statusMatch[1]] || statusMatch[1])
           : 'InProgress';
         break;
-        
-      case 'auto_schedule':
+      }
+
+      case 'auto_schedule': {
         const startDateMatch = message.match(/从\s*(\d{4}-\d{2}-\d{2})/);
         params.startDate = startDateMatch?.[1];
         break;
-        
+      }
+
       default:
         // 其他意图不需要特定参数
         break;
@@ -758,7 +760,7 @@ export class OptimizedGanttAgent {
     role: 'user' | 'agent', 
     content: string, 
     action?: AgentAction,
-    intent?: Intent
+    _intent?: Intent
   ): void {
     this.contextManager.recordTurn(role, content, action);
   }

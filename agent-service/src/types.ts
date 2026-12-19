@@ -3,7 +3,7 @@
  * 消除 any，提升代码健壮性
  */
 
-import { Task, GanttContext, AgentAction } from '@/types';
+import { GanttContext, AgentAction } from '@/types';
 
 // ========== 工具相关类型 ==========
 

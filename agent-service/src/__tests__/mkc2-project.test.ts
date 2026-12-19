@@ -5,7 +5,7 @@
 
 import { describe, it, expect } from 'vitest';
 import { predictiveEngine } from '../PredictiveAnalysisEngine';
-import { getProjectTemplate, detectIndustryType } from '../ProjectTemplates';
+import { detectIndustryType } from '../ProjectTemplates';
 import { GanttContext } from '@/types';
 
 describe('🔧 MKC2制动器项目开发计划测试', () => {

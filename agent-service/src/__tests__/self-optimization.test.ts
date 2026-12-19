@@ -115,7 +115,7 @@ describe('🔧 Agent 自我迭代优化测试', () => {
     
     console.log('\n意图识别测试:');
     for (const testCase of testCases) {
-      const result = await agent.process(testCase.input, context);
+      await agent.process(testCase.input, context);
       console.log(`   "${testCase.input}" -> 识别成功`);
     }
     

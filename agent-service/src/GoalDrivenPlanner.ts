@@ -3,8 +3,6 @@
  * 基于已有项目案例，自动生成项目计划
  */
 
-import { Task } from '@/types';
-
 // 项目模板库
 export interface ProjectTemplate {
   id: string;
@@ -240,7 +238,7 @@ export class GoalDrivenPlanner {
   /**
    * 生成建议
    */
-  private generateRecommendations(tasks: TemplateTask[], type: string): string[] {
+  private generateRecommendations(tasks: TemplateTask[], _type: string): string[] {
     const recommendations: string[] = [];
     
     // 基于任务类型给出建议

@@ -4,12 +4,10 @@
  */
 
 import { Task, GanttContext } from '@/types';
-import { 
-  BaseAgent, 
-  AgentMessage, 
-  MessageBus, 
-  AgentRole,
-  CollaborationManager 
+import {
+  BaseAgent,
+  AgentMessage,
+  MessageBus
 } from './MultiAgentSystem';
 import { adaptiveEngine } from './AdaptiveAdjustmentEngine';
 
@@ -102,7 +100,7 @@ export class ProjectManagerAgent extends BaseAgent {
     }
   }
   
-  private async optimizeResources(context: GanttContext): Promise<void> {
+  private async optimizeResources(_context: GanttContext): Promise<void> {
     // 简单的资源优化逻辑
     const highLoadAgents = this.getHighLoadAgents();
     
@@ -168,7 +166,7 @@ export class ProjectManagerAgent extends BaseAgent {
     return { type, allocation: 'pending' };
   }
   
-  private arbitrate(conflict: string, parties: string[]): string {
+  private arbitrate(conflict: string, _parties: string[]): string {
     if (conflict === 'task-assignment') {
       return '优先分配给负载较低的Agent';
     }
@@ -298,7 +296,7 @@ export class DeveloperAgent extends BaseAgent {
   }
   
   private handleHelpRequest(message: AgentMessage): void {
-    const { type, taskId } = message.payload as any;
+    const { type } = message.payload as any;
     
     if (type === 'code-review' || type === 'technical-consultation') {
       this.log(`提供技术协助: ${type}`);
@@ -473,7 +471,7 @@ export class TesterAgent extends BaseAgent {
     this.state.currentTasks.push(taskId);
   }
   
-  private findDeveloperForTask(taskId: string): string {
+  private findDeveloperForTask(_taskId: string): string {
     // 返回负责该任务的开发者
     return 'dev_001';
   }
@@ -576,16 +574,16 @@ export class ResourceSchedulerAgent extends BaseAgent {
     }
   }
   
-  private calculateWorkload(context: GanttContext): Array<{agentId: string; load: number}> {
+  private calculateWorkload(_context: GanttContext): Array<{agentId: string; load: number}> {
     // 从消息总线获取各Agent状态
     return [];
   }
   
-  private suggestOptimization(context: GanttContext): any[] {
+  private suggestOptimization(_context: GanttContext): any[] {
     return [];
   }
   
-  private detectConflicts(context: GanttContext): any[] {
+  private detectConflicts(_context: GanttContext): any[] {
     return [];
   }
   
@@ -642,7 +640,7 @@ export class ResourceSchedulerAgent extends BaseAgent {
     };
   }
   
-  private checkAvailability(type: string, quantity: number): boolean {
+  private checkAvailability(_type: string, _quantity: number): boolean {
     return true; // 简化实现
   }
   
@@ -730,7 +728,7 @@ export class RiskMonitorAgent extends BaseAgent {
     risks.forEach(risk => this.riskRegistry.set(risk.id, risk));
   }
   
-  private async assessRisks(context: GanttContext): Promise<void> {
+  private async assessRisks(_context: GanttContext): Promise<void> {
     // 评估风险等级变化
     let criticalCount = 0;
     
@@ -743,7 +741,7 @@ export class RiskMonitorAgent extends BaseAgent {
     }
   }
   
-  private async sendAlerts(context: GanttContext): Promise<void> {
+  private async sendAlerts(_context: GanttContext): Promise<void> {
     // 发送风险预警
     this.riskRegistry.forEach((risk, id) => {
       if (risk.severity === 'critical' && !risk.alerted) {
@@ -774,7 +772,7 @@ export class RiskMonitorAgent extends BaseAgent {
   }
   
   private assessRiskFromStatus(message: AgentMessage): void {
-    const { workload, status } = message.payload as any;
+    const { workload } = message.payload as any;
     
     // 检测负载风险
     if (workload > this.alertThresholds.workload) {
