@@ -138,7 +138,7 @@ async function runRenovationDemo() {
   console.log(`  - 关键路径: ${getCriticalPath(context.tasks).join(' → ')}`);
   
   // 导出项目状态
-  const exportData = agent.exportState(context);
+  agent.exportState(context);
   console.log(`\n💾 项目数据已导出，可用于后续恢复`);
 }
 

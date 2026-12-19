@@ -3,7 +3,7 @@
  * 任务规划功能：依赖分析、自动排期、关键路径
  */
 
-import { Task, GanttContext } from '@/types';
+import { Task } from '@/types';
 
 export interface TaskDependency {
   taskId: string;

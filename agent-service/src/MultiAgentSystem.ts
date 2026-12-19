@@ -3,7 +3,7 @@
  * 消息总线、Agent基类、协作协议
  */
 
-import { Task, GanttContext } from '@/types';
+import { GanttContext } from '@/types';
 
 // ========== 消息类型定义 ==========
 
@@ -414,9 +414,7 @@ export class CollaborationManager {
     description: string
   ): ArbitrationResult {
     // 简化的仲裁逻辑：项目经理Agent决定
-    const pmAgent = Array.from(this.agents.values())
-      .find(a => a.getState().role === 'project-manager');
-    
+
     const result: ArbitrationResult = {
       conflictType,
       parties,

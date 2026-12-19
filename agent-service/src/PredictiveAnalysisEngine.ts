@@ -5,7 +5,7 @@
  */
 
 import { Task, GanttContext } from '@/types';
-import { ProjectTemplate, IndustryType, detectIndustryType, getProjectTemplate } from './ProjectTemplates';
+import { IndustryType, detectIndustryType, getProjectTemplate } from './ProjectTemplates';
 
 // 预测结果类型
 export interface PredictionResult {

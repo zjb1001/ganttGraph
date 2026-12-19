@@ -3,8 +3,7 @@
  * Level 1-10 总结回顾
  */
 
-import { describe, it, expect } from 'vitest';
-import { selfAnalyzer } from '../SelfOptimizer';
+import { describe, it } from 'vitest';
 
 describe('🚀 Agent 完整进化史 (Level 1-10)', () => {
   

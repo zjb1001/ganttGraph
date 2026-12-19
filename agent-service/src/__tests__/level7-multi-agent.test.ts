@@ -4,10 +4,9 @@
 
 import { describe, it, expect, beforeEach } from 'vitest';
 import { GanttAgent } from '../SimpleGanttAgent';
-import { 
-  globalMessageBus, 
-  CollaborationManager,
-  BaseAgent 
+import {
+  globalMessageBus,
+  CollaborationManager
 } from '../MultiAgentSystem';
 import {
   ProjectManagerAgent,

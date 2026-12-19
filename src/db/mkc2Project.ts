@@ -23,7 +23,6 @@ export async function initializeMKC2Project() {
   // 创建项目
   const projectId = `mkc2_${Date.now()}`;
   const now = new Date();
-  const eighteenMonthsLater = new Date(now.getTime() + 18 * 30 * 24 * 60 * 60 * 1000);
   
   await db.projects.add({
     id: projectId,

@@ -209,7 +209,6 @@ describe('⚡ Level 6: 实时自适应调整系统', () => {
     };
     
     await agent.process('创建任务调整测试，持续10天', context);
-    const originalDueDate = context.tasks[0].dueDateTime;
     
     // 模拟延期
     (context.tasks[0] as any).status = 'InProgress';

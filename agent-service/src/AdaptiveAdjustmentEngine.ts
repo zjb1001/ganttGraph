@@ -216,7 +216,7 @@ export class AdaptiveAdjustmentEngine {
   generateAdjustmentPlans(
     delays: DelayDetection[],
     impact: ImpactAnalysis,
-    tasks: Task[]
+    _tasks: Task[]
   ): AdjustmentPlan[] {
     const plans: AdjustmentPlan[] = [];
     const maxDelay = Math.max(...delays.map(d => d.delayDays));
@@ -342,7 +342,7 @@ export class AdaptiveAdjustmentEngine {
   applyAdjustment(
     plan: AdjustmentPlan,
     tasks: Task[],
-    context: GanttContext
+    _context: GanttContext
   ): AutoAdjustmentResult {
     const changes: TaskChange[] = [];
     
@@ -411,7 +411,7 @@ export class AdaptiveAdjustmentEngine {
       }
       
       // 重新排期
-      const scheduleResult = this.planner.plan(tasks, new Date());
+      this.planner.plan(tasks, new Date());
       
       return {
         success: true,

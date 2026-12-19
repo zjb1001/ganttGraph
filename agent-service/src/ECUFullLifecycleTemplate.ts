@@ -3,7 +3,7 @@
  * 从需求分析到量产的全生命周期
  */
 
-import { ProjectTemplate, TemplateTask } from './GoalDrivenPlanner';
+import { ProjectTemplate } from './GoalDrivenPlanner';
 
 export const ECUDevelopmentTemplate: ProjectTemplate = {
   id: 'ecu_full_lifecycle',

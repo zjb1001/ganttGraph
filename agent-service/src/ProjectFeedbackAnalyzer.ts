@@ -3,7 +3,7 @@
  * Agent 评估项目计划并给出改进建议
  */
 
-import { ProjectTemplate, TemplateTask } from './GoalDrivenPlanner';
+import { TemplateTask } from './GoalDrivenPlanner';
 import { ECUDevelopmentTemplate } from './ECUFullLifecycleTemplate';
 
 export interface ProjectFeedback {

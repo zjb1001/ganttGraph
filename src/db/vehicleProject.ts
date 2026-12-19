@@ -23,7 +23,6 @@ export async function initializeVehicleProject() {
   // 创建项目
   const projectId = `vehicle_${Date.now()}`;
   const now = new Date();
-  const threeYearsLater = new Date(now.getTime() + 36 * 30 * 24 * 60 * 60 * 1000);
   
   await db.projects.add({
     id: projectId,

@@ -393,7 +393,7 @@ export class MultiTurnState {
   /**
    * 询问输入
    */
-  askForInput(question: string, onInput: (input: string) => Promise<any>): string {
+  askForInput(question: string, _onInput: (input: string) => Promise<any>): string {
     this.pendingQuestion = question;
     this.pendingAction = (async () => {
       // 需要外部传入input调用
