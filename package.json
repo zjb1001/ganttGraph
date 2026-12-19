@@ -1,6 +1,6 @@
 {
   "name": "gantt-graph",
-  "version": "0.2.9",
+  "version": "0.2.10",
   "private": true,
   "type": "module",
   "scripts": {
@@ -11,7 +11,8 @@
     "test": "vitest",
     "test:coverage": "vitest run --coverage",
     "test:ui": "vitest --ui",
-    "build:exe": "npm run build && pkg launcher.cjs --config pkg.config.json --targets node18-win-x64 --output release/gantt-graph.exe",
+    "build:exe": "npm run build && go build -trimpath -buildvcs=false -ldflags=\"-s -w\" -o release/gantt-graph.exe .",
+    "test:launcher": "go test ./...",
     "start": "bash start.sh",
     "start:all": "bash start.sh",
     "prepare": "husky install"
@@ -46,17 +47,9 @@
     "husky": "^9.1.7",
     "jsdom": "^26.0.0",
     "lint-staged": "^15.4.3",
-    "pkg": "^5.8.1",
     "typescript": "~5.7.2",
     "typescript-eslint": "^8.24.1",
     "vite": "^6.2.0",
     "vitest": "^3.0.7"
-  },
-  "bin": "launcher.cjs",
-  "pkg": {
-    "assets": [
-      "dist/**/*"
-    ],
-    "outputPath": "release"
   }
 }
