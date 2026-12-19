@@ -219,6 +219,8 @@ npm run test:ui
 ```bash
 npm run dev           # 开发服务器
 npm run build         # 生产构建
+npm run build:exe     # 打包 Windows 单文件 exe（需已安装 Go）
+npm run test:launcher # 启动器的 Go 单元测试（需已安装 Go，并先执行 npm run build）
 npm run lint          # ESLint 检查
 npm test              # 运行测试
 ```
