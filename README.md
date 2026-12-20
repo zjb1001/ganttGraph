@@ -120,7 +120,7 @@ PORT=8000
 ganttGraph/
 ├── src/                           # 前端 React 源码
 │   ├── components/
-│   │   ├── AIAssistant/           # AI 对话助手界面
+│   │   ├── AIAssistantView/        # AI 对话助手界面
 │   │   ├── GanttView/             # 甘特图视图
 │   │   ├── BoardView/             # 看板视图
 │   │   ├── ListView/              # 列表视图
@@ -137,7 +137,9 @@ ganttGraph/
 │   │   ├── agentTools.ts          # Agent 工具函数
 │   │   ├── date.ts                # 日期工具
 │   │   ├── colors.ts              # 颜色方案
-│   │   └── exportGantt.ts         # PDF/图片导出
+│   │   ├── ganttDnd.ts            # 甘特图拖拽排序逻辑
+│   │   ├── exportGantt.ts         # PDF/图片导出
+│   │   └── exportExcel.ts         # Excel 导出
 │   └── test/                      # 前端单元测试
 │
 ├── agent-service/                 # 后端 AI 服务
@@ -157,6 +159,9 @@ ganttGraph/
 │   └── tests/                     # 后端测试脚本
 │
 ├── web-demo/                      # 静态演示页面
+├── launcher.go                    # Windows exe 的启动器（Go，内嵌 dist/ 并在本机提供服务）
+├── launcher_test.go               # 启动器的 Go 单元测试
+├── go.mod                         # Go 模块定义
 ├── vite.config.ts                 # Vite 构建配置
 ├── vitest.config.ts               # 测试框架配置
 ├── eslint.config.js               # ESLint 配置
@@ -199,7 +204,7 @@ ganttGraph/
 ## 测试
 
 ```bash
-# 运行全部测试（154 个测试用例）
+# 运行全部测试（188 个测试用例）
 npm test
 
 # 运行并生成覆盖率
@@ -211,8 +216,9 @@ npm run test:ui
 
 测试覆盖：
 
-- 前端：日期工具、Agent 工具函数、增强 API 客户端
-- 后端 Agent 架构：多级 Agent 演进测试（Level 1-8）、行业模板测试、全生命周期测试
+- 前端：日期工具、颜色方案、Agent 工具函数、增强 API 客户端、Excel 导出、甘特图拖拽排序逻辑
+- 后端 Agent 架构：多级 Agent 演进测试（Level 1-10）、行业模板测试、全生命周期测试
+- 启动器：`launcher.go` 的 Go 单元测试（`npm run test:launcher`）
 
 ## 开发
 
